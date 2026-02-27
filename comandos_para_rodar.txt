@@ -1,0 +1,63 @@
+========================================================================
+ GUIA DE INÍCIO RÁPIDO - ATAQUE DISTRIBUÍDO (Mestre e Trabalhadores)
+========================================================================
+
+Este sistema agora utiliza a NUVEM (Redis Cloud) para não depender de
+VPNs ou Firewalls locais complexos. 
+Todos se conectam automaticamente pela internet!
+
+--------------------------------------------------------------
+PASSO 1: INSTALAÇÃO OBRIGATÓRIA (EM TODOS OS COMPUTADORES)
+--------------------------------------------------------------
+Abra o CMD do Windows e instale as bibliotecas necessárias do Python:
+
+    pip install celery redis
+
+--------------------------------------------------------------
+PASSO 2: COMO INICIAR O COMPUTADOR DOS SEUS AMIGOS (Operários)
+--------------------------------------------------------------
+Seus amigos precisam apenas da pasta "Ataque_Distribuido" contendo os arquivos:
+- 1_INICIAR_AMIGOS_WORKERS.bat
+- celery_worker_AMIGO.py
+
+Para iniciarem como operários (Workers), eles não precisam digitar comandos.
+Eles devem APENAS realizar este passo:
+
+    -> Dê 2 CLIQUES no arquivo: 1_INICIAR_AMIGOS_WORKERS.bat
+
+Eles verão uma tela verde do Celery dizendo "Connected to redis://..."
+Isso significa que o PC deles está plugado com sucesso na nossa botnet da Nuvem e 
+estão aguardando você dar a ordem para fritar o processador deles.
+
+--------------------------------------------------------------
+PASSO 3: COMO VOCÊ (O MESTRE) INICIA O ATAQUE
+--------------------------------------------------------------
+Você tem o controle central. Faça nesta exata ordem:
+
+1. Se você quiser que o seu PRÓPRIO computador também ajude os amigos 
+   a procurar senhas (opcional mas recomendado), ligue o seu operário:
+   -> Dê 2 CLIQUES no arquivo: 1_INICIAR_AMIGOS_WORKERS.bat
+
+2. Agora, INICIE O PAINEL DE COMANDO CENTRAL:
+   -> Dê 2 CLIQUES no arquivo: 2_INICIAR_PAINEL_MESTRE.bat
+
+3. A interface gráfica vai abrir.
+   - Digite uma senha curta para testar (ex: "creme").
+   - Opcional: Se a fila estiver suja de testes anteriores, clique em "Limpar Fila".
+   - Clique com força no botão VERDE: "Disparar Ordem de Ataque".
+
+--------------------------------------------------------------
+COMO LER OS RESULTADOS?
+--------------------------------------------------------------
+- Nos terminais dos seus amigos, você verá os Blocos de Tempo rolando:
+  "[-] Bloco finalizado em 3.42 segundos. Senha ausente."
+  "[-] Bloco finalizado em 4.10 segundos. Senha ausente."
+
+- De repente, alguém vai achar a hash correta:
+  "[!!!] SENHA ENCONTRADA POR ESTE WORKER [!!!]"
+
+- No exato segundo que isso acontecer lá na casa dele, a SUA interface gráfica
+  do Painel do Mestre vai despertar e exibir um Pop-up Gigante de Sucesso com o
+  "TEMPO TOTAL" que a rede (seja 2, 5 ou 10 amigos) levou processando a carga junta!
+
+Divirtam-se destruindo senhas!
